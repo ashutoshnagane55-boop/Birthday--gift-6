@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #642d45;
+  background: linear-gradient(135deg, #fff1f6, #ffdce9);
+}
+
+main {
+  width: 94%;
+  max-width: 650px;
+  margin: 25px auto;
+}
+
+header {
+  text-align: center;
+  color: #b43c70;
+  margin-bottom: 20px;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px #a8326220;
+  min-height: 400px;
+}
+
+.page { display: none; animation: appear .4s ease; }
+.page.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 { text-align: center; color: #b43c70; }
+.sub, .center { text-align: center; }
+.sub { color: #987284; }
+
+button {
+  border: none;
+  border-radius: 25px;
+  padding: 12px 20px;
+  background: #f46f9b;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:disabled { opacity: .4; cursor: not-allowed; }
+.back { background: #f4dce6; color: #a83d69; }
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #edb5c9;
+  border-radius: 10px;
+  margin: 7px 0;
+  font: inherit;
+}
+
+textarea { resize: vertical; }
+
+.field { max-width: 450px; margin: 20px auto; }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 65px);
+  gap: 9px;
+  justify-content: center;
+}
+
+.keypad button {
+  height: 52px;
+  background: #fff0f5;
+  color: #a83262;
+  border: 1px solid #ffc3d5;
+  border-radius: 12px;
+  font-size: 18px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px;
+}
+
+.dot {
+  height: 14px;
+  width: 14px;
+  border: 2px solid #f46f9b;
+  border-radius: 50%;
+}
+
+.dot.on { background: #f46f9b; }
+
+.error { color: #d12c5e; text-align: center; min-height: 20px; }
+
+.balloons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px auto;
+}
+
+.balloon-card {
+  background: #fff1f6;
+  padding: 12px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.balloon {
+  width: 85px;
+  height: 110px;
+  border-radius: 50%;
+  margin: 10px auto 18px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-7px); }
+}
+
+.balloon.pop {
+  animation: pop .4s forwards;
+  pointer-events: none;
+}
+
+@keyframes pop {
+  to { transform: scale(1.8); opacity: 0; }
+}
+
+.msg, .photo-message {
+  display: none;
+  background: #fff1f6;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 12px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.show { display: block; animation: appear .4s; }
+
+.photo-box {
+  text-align: center;
+  max-width: 430px;
+  margin: 20px auto;
+  background: #fff3f7;
+  padding: 15px;
+  border-radius: 18px;
+}
+
+.photo-box img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.photo-box input[type="file"] {
+  width: 100%;
+  margin: 12px 0;
+}
+
+.photo-box textarea { min-height: 75px; }
+
+.photo-count {
+  color: #a83262;
+  font-weight: bold;
+  text-align: center;
+}
+
+.record {
+  text-align: center;
+  background: #fff2f6;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+audio { width: 100%; margin-top: 15px; }
+
+.small { font-size: 13px; color: #987284; }
+
+.letter {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  background: #fff5f7;
+  padding: 18px;
+  border-radius: 14px;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.piece {
+  position: absolute;
+  top: -15px;
+  width: 9px;
+  height: 14px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(700deg); }
+}
+
+@media(max-width: 450px) {
+  .panel { padding: 15px; }
+  .photo-box img { height: 210px; }
+}
+</style>
+</head>
+
+<body>
+<div id="confetti"></div>
+
+<main>
+<header>
+  <div style="font-size:30px">💗 ✨ 💗</div>
+  <h1>A Birthday Surprise For You</h1>
+  <p>A little website made with love ❤️</p>
+</header>
+
+<div class="panel">
+
+<!-- PAGE 1: PASSWORD -->
+<section class="page active" id="p1">
+  <h2>🔐 A Little Secret</h2>
+  <p class="sub">Enter your 4-digit password</p>
+
+  <div class="dots">
+    <i class="dot"></i><i class="dot"></i>
+    <i class="dot"></i><i class="dot"></i>
+  </div>
+
+  <div class="keypad">
+    <button data-n="1">1</button>
+    <button data-n="2">2</button>
+    <button data-n="3">3</button>
+    <button data-n="4">4</button>
+    <button data-n="5">5</button>
+    <button data-n="6">6</button>
+    <button data-n="7">7</button>
+    <button data-n="8">8</button>
+    <button data-n="9">9</button>
+    <button id="clear">Clear</button>
+    <button data-n="0">0</button>
+    <button id="del">Delete</button>
+  </div>
+  <p class="error" id="pinError"></p>
+</section>
+
+<!-- PAGE 2: HER NAME -->
+<section class="page" id="p2">
+  <h2>💕 This Surprise Is For…</h2>
+  <p class="sub">Enter your favourite person's name</p>
+
+  <div class="field">
+    <input type="text" id="name" placeholder="Her name">
+  </div>
+
+  <p class="center" id="namePreview">Can't wait to celebrate you!</p>
+
+  <div class="nav">
+    <button class="back" onclick="page(1)">Back</button>
+    <button onclick="page(3)">Continue →</button>
+  </div>
+</section>
+
+<!-- PAGE 3: BALLOONS -->
+<section class="page" id="p3">
+  <h2>🎈 Pop Your Love Balloons</h2>
+  <p class="sub">Tap each balloon to reveal your message.</p>
+
+  <div class="balloons" id="balloons"></div>
+  <p class="center small" id="bp">Pop all 4 balloons to continue.</p>
+
+  <div class="nav">
+    <button class="back" onclick="page(2)">Back</button>
+    <button id="bn" disabled onclick="page(4)">Next →</button>
+  </div>
+</section>
+
+<!-- PAGE 4: ONE PHOTO AT A TIME -->
+<section class="page" id="p4">
+  <h2>📸 Our Beautiful Memories</h2>
+  <p class="sub">Every photo has a special message for you ❤️</p>
+
+  <p class="photo-count" id="photoCount">Photo 1 of 5</p>
+
+  <div class="photo-box" id="photoBox">
+    <img id="currentPhoto" src="photo1.jpg" alt="Our memory">
+
+    <input type="file" id="photoUpload" accept="image/*">
+
+    <input type="text" id="photoCaption" placeholder="Photo caption">
+
+    <button id="revealButton" onclick="revealPhotoMessage()">
+      Reveal Message 💌
+    </button>
+
+    <div class="photo-message" id="photoMessage"></div>
+  </div>
+
+  <p class="center small" id="photoProgress">
+    Reveal all 5 memories one by one.
+  </p>
+
+  <div class="center">
+    <button class="back" id="previousPhoto" onclick="changePhoto(-1)" disabled>
+      ← Previous
+    </button>
+
+    <button id="nextPhoto" onclick="changePhoto(1)" disabled>
+      Next Photo →
+    </button>
+  </div>
+
+  <div class="nav">
+    <button class="back" onclick="page(3)">Back</button>
+    <button id="photoContinue" disabled onclick="page(5)">
+      Continue →
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 5: VOICE RECORDING -->
+<section class="page" id="p5">
+  <h2>🎙️ A Message In My Voice</h2>
+  <p class="sub">Record a birthday message of at least 20 seconds.</p>
+
+  <div class="record">
+    <strong id="recordStatus">Ready to record</strong>
+    <p id="clock">00:00 / 00:20</p>
+
+    <button id="recordButton">● Start Recording</button>
+
+    <audio id="audio" controls hidden></audio>
+    <p class="small">Allow microphone access when asked.</p>
+    <p class="error" id="recordError"></p>
+  </div>
+
+  <div class="nav">
+    <button class="back" onclick="page(4)">Back</button>
+    <button id="voiceNext" disabled onclick="page(6)">Next →</button>
+  </div>
+</section>
+
+<!-- PAGE 6: LOVE LETTER -->
+<section class="page" id="p6">
+  <h2>💌 A Letter From My Heart</h2>
+  <p class="sub">Write your beautiful birthday letter.</p>
+
+  <div class="field">
+    <textarea id="letter" rows="9"
+      placeholder="Write your birthday letter here..."></textarea>
+
+    <p class="small" id="letterCount">0 / 800 characters</p>
+  </div>
+
+  <div class="center">
+    <button id="finish" disabled>Open Final Surprise ✨</button>
+  </div>
+
+  <div id="final" hidden>
+    <h2>Happy Birthday, <span id="finalName"></span>! 🎂</h2>
+    <div class="letter" id="letterOutput"></div>
+    <p class="center">You deserve all the happiness in the world. 💗</p>
+  </div>
+
+  <div class="nav">
+    <button class="back" onclick="page(5)">Back</button>
+  </div>
+</section>
+
+</div>
+<p class="center small">Made with love 💞</p>
+</main>
+
+<script>
+// ===================================
+// CUSTOMIZE YOUR BIRTHDAY SURPRISE HERE
+// ===================================
+
+const CONFIG = {
+  password: "1234",
+
+  balloons: [
+    {
+      title: "A Little Reminder",
+      message: "You make my ordinary days magical. I am so lucky to have you! 💗"
+    },
+    {
+      title: "Your Smile",
+      message: "Your smile is my favourite thing in the whole world. 😊"
+    },
+    {
+      title: "My Wish",
+      message: "May your birthday bring you as much happiness as you bring me. ✨"
+    },
+    {
+      title: "Always",
+      message: "I will always be cheering for you. Happy birthday, my love! 💕"
+    }
+  ],
+
+  photos: [
+    {
+      src: "photo1.jpg",
+      caption: "My Favourite Smile",
+      message: "This is one of my favourite memories with you. I wish I could relive it again and again. 💗"
+    },
+    {
+      src: "photo2.jpg",
+      caption: "A Perfect Day",
+      message: "Every moment with you becomes a beautiful memory. 🌷"
+    },
+    {
+      src: "photo3.jpg",
+      caption: "My Happy Place",
+      message: "No matter where we are, being with you feels like home. ❤️"
+    },
+    {
+      src: "photo4.jpg",
+      caption: "Little Moments",
+      message: "It is the little moments with you that mean the most. 💕"
+    },
+    {
+      src: "photo5.jpg",
+      caption: "To Many More",
+      message: "Here is to many more smiles, adventures and memories together. 🥰"
+    }
+  ]
+};
+
+// ===================================
+// GENERAL PAGE NAVIGATION
+// ===================================
+
+const $ = id => document.getElementById(id);
+
+function page(number) {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.remove("active")
+  );
+
+  $("p" + number).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function confetti(amount = 25) {
+  for (let i = 0; i < amount; i++) {
+    const piece = document.createElement("i");
+    piece.className = "piece";
+    piece.style.left = Math.random() * 100 + "%";
+    piece.style.background =
+      ["#ff7096", "#ffd166", "#b49bea", "#70cbbb"][i % 4];
+
+    $("confetti").appendChild(piece);
+    setTimeout(() => piece.remove(), 3100);
+  }
+}
+
+// ===================================
+// PASSWORD KEYPAD
+// ===================================
+
+let pin = "";
+
+function updateDots() {
+  document.querySelectorAll(".dot").forEach((dot, index) => {
+    dot.classList.toggle("on", index < pin.length);
+  });
+}
+
+document.querySelectorAll("[data-n]").forEach(button => {
+  button.onclick = () => {
+    if (pin.length >= 4) return;
+
+    pin += button.dataset.n;
+    updateDots();
+
+    if (pin.length === 4) {
+      if (pin === CONFIG.password) {
+        $("pinError").textContent = "Unlocked! 💗";
+        setTimeout(() => page(2), 400);
+      } else {
+        $("pinError").textContent = "Wrong password. Try again!";
+        pin = "";
+        setTimeout(updateDots, 400);
+      }
+    }
+  };
+});
+
+$("clear").onclick = () => {
+  pin = "";
+  $("pinError").textContent = "";
+  updateDots();
+};
+
+$("del").onclick = () => {
+  pin = pin.slice(0, -1);
+  $("pinError").textContent = "";
+  updateDots();
+};
+
+// ===================================
+// NAME
+// ===================================
+
+$("name").oninput = () => {
+  $("namePreview").textContent = $("name").value
+    ? `Made especially for you, ${$("name").value}! 💗`
+    : "Can't wait to celebrate you!";
+};
+
+// ===================================
+// BALLOONS
+// ===================================
+
+let popped = 0;
+
+CONFIG.balloons.forEach((item, index) => {
+  const card = document.createElement("div");
+  card.className = "balloon-card";
+
+  const balloon = document.createElement("div");
+  balloon.className = "balloon";
+  balloon.style.background =
+    ["#ff7899", "#aa8be8", "#ffb15e", "#62cabb"][index];
+  balloon.textContent = index + 1;
+
+  const title = document.createElement("b");
+  title.textContent = item.title;
+
+  const message = document.createElement("div");
+  message.className = "msg";
+  message.textContent = item.message;
+
+  balloon.onclick = () => {
+    if (balloon.classList.contains("pop")) return;
+
+    balloon.classList.add("pop");
+    message.classList.add("show");
+    popped++;
+
+    $("bp").textContent = `${popped} of 4 balloons popped!`;
+
+    if (popped === 4) {
+      $("bn").disabled = false;
+      confetti(40);
+    } else {
+      confetti(15);
+    }
+  };
+
+  card.append(balloon, title, message);
+  $("balloons").appendChild(card);
+});
+
+// ===================================
+// PHOTO SLIDESHOW: ONE AT A TIME
+// ===================================
+
+let currentPhotoIndex = 0;
+let revealedPhotos = new Set();
+let uploadedPhotoUrls = {};
+
+function displayPhoto() {
+  const item = CONFIG.photos[currentPhotoIndex];
+
+  $("photoCount").textContent =
+    `Photo ${currentPhotoIndex + 1} of ${CONFIG.photos.length}`;
+
+  $("currentPhoto").src =
+    uploadedPhotoUrls[currentPhotoIndex] || item.src;
+
+  $("photoCaption").value = item.caption;
+  $("photoMessage").textContent = item.message;
+
+  $("photoMessage").classList.remove("show");
+
+  $("photoUpload").value = "";
+
+  const alreadyRevealed = revealedPhotos.has(currentPhotoIndex);
+
+  if (alreadyRevealed) {
+    $("photoMessage").classList.add("show");
+    $("revealButton").disabled = true;
+    $("revealButton").textContent = "Message Revealed ❤️";
+  } else {
+    $("revealButton").disabled = false;
+    $("revealButton").textContent = "Reveal Message 💌";
+  }
+
+  $("previousPhoto").disabled = currentPhotoIndex === 0;
+
+  $("nextPhoto").disabled =
+    !alreadyRevealed ||
+    currentPhotoIndex === CONFIG.photos.length - 1;
+
+  $("photoProgress").textContent =
+    `${revealedPhotos.size} of ${CONFIG.photos.length} memories revealed`;
+
+  $("photoContinue").disabled =
+    revealedPhotos.size !== CONFIG.photos.length;
+}
+
+$("photoUpload").onchange = event => {
+  const file = event.target.files[0];
+
+  if (file) {
+    const url = URL.createObjectURL(file);
+    uploadedPhotoUrls[currentPhotoIndex] = url;
+    $("currentPhoto").src = url;
+  }
+};
+
+$("photoCaption").oninput = () => {
+  CONFIG.photos[currentPhotoIndex].caption =
+    $("photoCaption").value;
+};
+
+function revealPhotoMessage() {
+  const index = currentPhotoIndex;
+  const item = CONFIG.photos[index];
+
+  item.caption = $("photoCaption").value;
+
+  $("photoMessage").textContent =
+    item.caption + "\n\n" + item.message;
+
+  $("photoMessage").classList.add("show");
+
+  revealedPhotos.add(index);
+
+  $("revealButton").disabled = true;
+  $("revealButton").textContent = "Message Revealed ❤️";
+
+  $("photoProgress").textContent =
+    `${revealedPhotos.size} of 5 memories revealed`;
+
+  $("nextPhoto").disabled =
+    currentPhotoIndex === CONFIG.photos.length - 1;
+
+  if (revealedPhotos.size === CONFIG.photos.length) {
+    $("photoContinue").disabled = false;
+    confetti(60);
+  } else {
+    confetti(25);
+  }
+}
+
+function changePhoto(direction) {
+  const newIndex = currentPhotoIndex + direction;
+
+  if (newIndex < 0 || newIndex >= CONFIG.photos.length) return;
+
+  if (direction > 0 && !revealedPhotos.has(currentPhotoIndex)) return;
+
+  currentPhotoIndex = newIndex;
+  displayPhoto();
+}
+
+displayPhoto();
+
+// ===================================
+// VOICE RECORDING: MINIMUM 20 SECONDS
+// ===================================
+
+let recorder;
+let chunks = [];
+let recordingStart = 0;
+let timer;
+
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+
+  return String(mins).padStart(2, "0") + ":" +
+         String(secs).padStart(2, "0");
+}
+
+$("recordButton").onclick = async () => {
+
+  if (recorder && recorder.state === "recording") {
+    recorder.stop();
+    return;
+  }
+
+  if (!navigator.mediaDevices?.getUserMedia ||
+      !window.MediaRecorder) {
+    $("recordError").textContent =
+      "Recording requires a modern browser and HTTPS or localhost.";
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: true
+    });
+
+    chunks = [];
+    recorder = new MediaRecorder(stream);
+    recordingStart = Date.now();
+
+    $("recordError").textContent = "";
+    $("recordStatus").textContent = "Recording...";
+    $("recordButton").textContent = "■ Stop Recording";
+    $("voiceNext").disabled = true;
+
+    timer = setInterval(() => {
+      const seconds = Math.floor(
+        (Date.now() - recordingStart) / 1000
+      );
+
+      $("clock").textContent =
+        formatTime(seconds) + " / 00:20";
+    }, 250);
+
+    recorder.ondataavailable = event => {
+      if (event.data.size) chunks.push(event.data);
+    };
+
+    recorder.onstop = () => {
+      clearInterval(timer);
+      stream.getTracks().forEach(track => track.stop());
+
+      const seconds = Math.floor(
+        (Date.now() - recordingStart) / 1000
+      );
+
+      $("recordButton").textContent = "● Record Again";
+
+      if (seconds < 20) {
+        $("recordStatus").textContent = "Recording too short";
+        $("recordError").textContent =
+          "Please record for at least 20 seconds.";
+        return;
+      }
+
+      const blob = new Blob(chunks, {
+        type: recorder.mimeType || "audio/webm"
+      });
+
+      $("audio").src = URL.createObjectURL(blob);
+      $("audio").hidden = false;
+
+      $("recordStatus").textContent =
+        "Your voice message is ready 💗";
+
+      $("voiceNext").disabled = false;
+      confetti(30);
+    };
+
+    recorder.start();
+
+  } catch (error) {
+    $("recordError").textContent =
+      "Please allow microphone access and try again.";
+  }
+};
+
+// ===================================
+// LOVE LETTER: MINIMUM 800 CHARACTERS
+// ===================================
+
+$("letter").oninput = () => {
+  const count = $("letter").value.length;
+
+  $("letterCount").textContent =
+    `${count} / 800 characters`;
+
+  $("finish").disabled = count < 800;
+};
+
+$("finish").onclick = () => {
+  if ($("letter").value.length < 800) return;
+
+  $("finalName").textContent =
+    $("name").value || "Beautiful";
+
+  $("letterOutput").textContent = $("letter").value;
+
+  $("final").hidden = false;
+  $("finish").hidden = true;
+  $("letter").disabled = true;
+
+  confetti(120);
+};
+</script>
+</body>
+</html>
